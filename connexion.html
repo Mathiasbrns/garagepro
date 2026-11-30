@@ -107,7 +107,7 @@ td .action{padding:7px 9px;font-size:11px}
 @media(max-width:760px){.auth-gate{grid-template-columns:1fr}.auth-aside{min-height:auto;padding:23px}.auth-aside h1{font-size:30px;letter-spacing:-.9px;margin:17px 0}.auth-aside p,.auth-aside small{display:none}.auth-content{padding:18px}.auth-card{padding:24px}.sync-controls{gap:4px}}
 </style>
 </head>
-<body><section id="authGate" class="auth-gate"><div class="auth-aside"><div class="auth-brand"><span class="auth-logo">GP</span> GaragePro</div><div><span class="auth-kicker">VOTRE ATELIER, EN LIGNE</span><h1>Tout votre garage.<br>Un seul espace.</h1><p>Retrouvez vos véhicules, clients, rendez-vous et interventions dans votre espace personnel.</p></div><small>GaragePro · Espace professionnel · Version de test</small></div><div class="auth-content"><div class="auth-card"><span class="auth-kicker">ESPACE PRIVÉ</span><h1 id="authTitle">Bienvenue</h1><p class="muted">Connectez-vous pour accéder à votre atelier.</p><form id="authForm"><label>Adresse e-mail<input id="authEmail" type="email" autocomplete="username" required placeholder="vous@exemple.fr" disabled></label><label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe" disabled></label><button class="action auth-submit" id="authSubmit" type="submit" disabled>Se connecter</button></form><button class="action secondary auth-submit" id="authSignup" disabled>Créer un compte</button><button class="auth-text-button" id="authForgot" disabled>Mot de passe oublié ?</button><p id="authStatus" role="status">Connexion en cours de configuration. Aucun identifiant ne peut encore être transmis.</p><a class="auth-link" href="./">Ouvrir la démonstration sans compte</a></div></div></section><div id="privateWorkspace" hidden>
+<body><section id="authGate" class="auth-gate"><div class="auth-aside"><div class="auth-brand"><span class="auth-logo">GP</span> GaragePro</div><div><span class="auth-kicker">VOTRE ATELIER, EN LIGNE</span><h1>Tout votre garage.<br>Un seul espace.</h1><p>Retrouvez vos véhicules, clients, rendez-vous et interventions dans votre espace personnel.</p></div><small>GaragePro · Espace professionnel · Version de test</small></div><div class="auth-content"><div class="auth-card"><span class="auth-kicker">ESPACE PRIVÉ</span><h1 id="authTitle">Bienvenue</h1><p class="muted">Connectez-vous pour accéder à votre atelier.</p><form id="authForm"><label>Adresse e-mail<input id="authEmail" type="email" autocomplete="username" required placeholder="vous@exemple.fr" disabled></label><label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe" disabled></label><button class="action auth-submit" id="authSubmit" type="submit" disabled>Se connecter</button></form><button class="action secondary auth-submit" id="authSignup" disabled>Créer un compte</button><button class="auth-text-button" id="authForgot" disabled>Mot de passe oublié ?</button><p id="authStatus" role="status">Chargement de la connexion sécurisée…</p><a class="auth-link" href="./">Ouvrir la démonstration sans compte</a></div></div></section><div id="privateWorkspace" hidden>
 <aside class="sidebar"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-4 3-3-3z"/></svg></div><div><h2>GaragePro</h2><p>Gestion d’atelier</p></div></div><div class="nav-caption">ESPACE ATELIER</div><nav aria-label="Navigation">
 <button class="active" data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Tableau de bord</span></button>
 <button data-page="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg><span>Clients</span></button>
@@ -344,12 +344,27 @@ logout.onclick=async()=>{
  if(result.error){syncMessage("Déconnexion impossible. Réessayez.");return;}
  active=false;workspace.hidden=true;location.replace(location.pathname);
 };
+async function loadSupabase(){
+ const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2','https://unpkg.com/@supabase/supabase-js@2.119.2'];
+ for(const url of sources){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.src=url;script.async=true;script.crossOrigin='anonymous';
+    let timer=setTimeout(()=>{script.remove();reject(new Error('timeout'));},8000);
+    script.onload=()=>{clearTimeout(timer);resolve();};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('load'));};document.head.appendChild(script);
+   });
+   if(typeof window.supabase?.createClient==='function')return window.supabase.createClient;
+  }catch(e){}
+ }
+ throw Error('SDK unavailable');
+}
 async function initAuth(){
- if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(PROJECT_URL)||!PUBLISHABLE_KEY.startsWith('sb_publishable_'))return;
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(PROJECT_URL)||!PUBLISHABLE_KEY.startsWith('sb_publishable_')){authMessage("Configuration de connexion incomplète.");return;}
+ authMessage("Chargement de la connexion…");
  try{
- const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm');
+ const createClient=await loadSupabase();
  db=createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- }catch(e){authMessage("Service de connexion indisponible.");return;}
+ }catch(e){authMessage("Service de connexion indisponible. Vérifiez votre connexion Internet et rechargez cette page.");return;}
  db.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY'&&!booted){recovery=true;email.required=false;email.closest('label').hidden=true;document.getElementById('authTitle').textContent="Nouveau mot de passe";submit.textContent="Enregistrer le mot de passe";password.autocomplete="new-password";authMessage("Choisissez au moins 12 caractères.");}
  if(booted&&(!session||session.user.id!==currentUser)){active=false;workspace.hidden=true;location.replace(location.pathname);}
@@ -377,7 +392,7 @@ async function initAuth(){
  forgot.onclick=async()=>{if(recovery||!email.reportValidity())return;busy(true);try{const {error}=await db.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:redirect});authMessage(error?"Envoi indisponible. Réessayez.":"Si ce compte existe, un lien de réinitialisation vous sera envoyé.");}catch(e){authMessage("Envoi indisponible.");}finally{busy(false);}};
  try{const result=await db.auth.getUser();if(result.data.user&&!result.error&&!recovery)await loadWorkspace(result.data.user);}catch(e){authMessage("Connectez-vous pour continuer.");}
 }
-initAuth();
+initAuth().catch(()=>{authMessage("La connexion n’a pas pu démarrer. Rechargez la page.");busy(true);});
 </script>
 </body>
 </html>
