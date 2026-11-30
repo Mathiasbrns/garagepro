@@ -1,153 +1,195 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GaragePro</title>
-
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#0f172a}.sidebar{position:fixed;inset:0 auto 0 0;width:230px;background:#0f172a;color:#fff;padding:24px 16px;overflow:auto}.sidebar h2{margin:0 8px 8px}.sidebar p{margin:0 8px 28px;color:#94a3b8;font-size:13px}.sidebar button{display:block;width:100%;padding:13px;margin:5px 0;border:0;border-radius:8px;background:transparent;color:#cbd5e1;text-align:left;font-size:15px;cursor:pointer}.sidebar button:hover,.sidebar button.active{background:#2563eb;color:white}.main{margin-left:230px;padding:32px;max-width:1500px}h1{margin:0 0 8px;font-size:30px}.muted{color:#64748b}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}.card,.panel{background:white;padding:24px;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 3px 12px #0f172a08}.card p{margin:0;color:#64748b;font-size:14px}.card h2{margin:18px 0 0;color:#2563eb;font-size:28px}.panel{margin-top:24px}.panel h2{margin:0 0 12px;font-size:18px}.page[hidden]{display:none}@media(max-width:650px){.sidebar{position:static;width:100%;padding:16px}.sidebar p{margin-bottom:12px}.sidebar nav{display:flex;overflow:auto;gap:5px}.sidebar button{width:auto;white-space:nowrap}.main{margin:0;padding:20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.card h2{font-size:23px}}
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #0f172a;
-}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}label{display:block;font-size:13px;font-weight:bold;color:#475569}input,select{display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#0f172a;font:inherit;margin-top:7px}input:focus,select:focus{outline:2px solid #93c5fd;border-color:#2563eb}.action{border:0;border-radius:8px;background:#2563eb;color:white;font:inherit;font-weight:bold;padding:11px 15px;cursor:pointer}.action:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e2e8f0;color:#334155}.danger{background:#fee2e2;color:#991b1b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:13px 10px;border-bottom:1px solid #e2e8f0;vertical-align:middle}th{font-size:12px;color:#64748b}td .action{font-size:12px;padding:8px}.search{max-width:340px;margin:12px 0}.notice{font-size:13px;min-height:1em;color:#475569}.notice.error{color:#b91c1c}.panel [hidden]{display:none}
+.repair-total{margin-top:18px;padding:14px;background:#eff6ff;border-radius:8px;color:#1d4ed8;font-weight:bold}.state{display:inline-block;border-radius:6px;padding:5px 8px;font-weight:bold;font-size:12px;white-space:nowrap}.state-todo{background:#f1f5f9;color:#475569}.state-progress{background:#fef3c7;color:#92400e}.state-done{background:#dcfce7;color:#166534}textarea{display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin-top:7px;resize:vertical}.repair-desc{max-width:260px;overflow-wrap:anywhere;white-space:pre-wrap}
 
-.sidebar {
-    width: 230px;
-    height: 100vh;
-    background: #0f172a;
-    color: white;
-    position: fixed;
-    padding: 20px;
-}
-
-.sidebar button {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 8px 0;
-    background: transparent;
-    color: white;
-    border: none;
-    text-align: left;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-.sidebar button:hover {
-    background: #2563eb;
-}
-
-.main {
-    margin-left: 230px;
-    padding: 30px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    padding: 24px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px #00000010;
-}
-
-.card h2 {
-    color: #2563eb;
-}
-
-.page {
-    display: none;
-}
-
-.active {
-    display: block;
-}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.calendar-head h2{margin:0;text-transform:capitalize}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-day{border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;min-height:66px;text-align:left;padding:7px;cursor:pointer;color:#0f172a;font:inherit}.cal-day:hover,.cal-day.selected{border-color:#2563eb;background:#eff6ff}.cal-day.today{font-weight:bold;color:#2563eb}.cal-day span{display:block;font-size:11px;color:#475569;margin-top:4px}.cal-week{text-align:center;font-size:12px;color:#64748b;padding:5px}.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;min-height:180px;align-items:end;overflow:auto}.chart-col{display:flex;align-items:center;flex-direction:column;min-width:32px;gap:5px}.chart-barspace{height:125px;width:100%;display:flex;align-items:end;justify-content:center}.chart-bar{background:#2563eb;border-radius:5px 5px 0 0;width:65%;min-height:2px}.chart-label{font-size:10px;color:#64748b}.chart-value{font-size:10px;color:#334155;white-space:nowrap}.table-wrap td:last-child{min-width:150px}.table-wrap td .action{margin:2px}.form-grid [hidden]{display:none!important}@media(max-width:650px){.panel{padding:16px}.cal-day{min-height:48px;padding:4px;font-size:12px}.cal-day span{font-size:9px}.chart{grid-template-columns:repeat(12,44px)}}
 </style>
 </head>
-
 <body>
-
-<div class="sidebar">
-    <h2>GaragePro</h2>
-    <button onclick="ouvrir('dashboard')">Tableau de bord</button>
-    <button onclick="ouvrir('clients')">Clients</button>
-    <button onclick="ouvrir('vehicules')">Véhicules</button>
-    <button onclick="ouvrir('reparations')">Réparations</button>
-    <button onclick="ouvrir('rdv')">Rendez-vous</button>
-    <button onclick="ouvrir('factures')">Facturation</button>
-    <button onclick="ouvrir('parametres')">Paramètres</button>
-</div>
-
-<div class="main">
-
-    <section id="dashboard" class="page active">
-        <h1>Tableau de bord</h1>
-        <p>Bienvenue sur GaragePro</p>
-
-        <div class="cards">
-            <div class="card">
-                <p>Chiffre d'affaires</p>
-                <h2>0,00 €</h2>
-            </div>
-            <div class="card">
-                <p>Clients</p>
-                <h2>0</h2>
-            </div>
-            <div class="card">
-                <p>Véhicules</p>
-                <h2>0</h2>
-            </div>
-            <div class="card">
-                <p>Réparations en cours</p>
-                <h2>0</h2>
-            </div>
-        </div>
-    </section>
-
-    <section id="clients" class="page">
-        <h1>Clients</h1>
-    </section>
-
-    <section id="vehicules" class="page">
-        <h1>Véhicules</h1>
-    </section>
-
-    <section id="reparations" class="page">
-        <h1>Réparations</h1>
-    </section>
-
-    <section id="rdv" class="page">
-        <h1>Rendez-vous</h1>
-    </section>
-
-    <section id="factures" class="page">
-        <h1>Facturation</h1>
-    </section>
-
-    <section id="parametres" class="page">
-        <h1>Paramètres</h1>
-    </section>
-
-</div>
-
+<aside class="sidebar"><h2>GaragePro</h2><p>Gestion d'atelier · V5</p><nav aria-label="Navigation">
+<button class="active" data-page="dashboard">Tableau de bord</button>
+<button data-page="clients">Clients</button>
+<button data-page="vehicules">Véhicules</button>
+<button data-page="reparations">Réparations</button>
+<button data-page="rdv">Rendez-vous</button>
+<button data-page="factures">Devis et factures</button>
+<button data-page="parametres">Paramètres</button>
+</nav></aside>
+<main class="main">
+<section class="page" id="dashboard"><h1>Tableau de bord</h1><p class="muted">Bienvenue sur GaragePro</p><div class="cards">
+<div class="card"><p>Encaissements TTC</p><h2 id="cashCount">0,00 €</h2></div><div class="card"><p>Clients</p><h2 id="clientCount">0</h2></div><div class="card"><p>Véhicules</p><h2 id="vehicleCount">0</h2></div><div class="card"><p>Réparations en cours</p><h2 id="repairCount">0</h2></div></div><div class="panel"><h2>Activité de l'atelier</h2><p class="muted" id="activity">Aucune activité pour le moment.</p></div>
+<div class="cards" style="margin-top:16px"><div class="card"><p>Rendez-vous à venir</p><h2 id="upcomingCount">0</h2></div><div class="card"><p>Factures en attente</p><h2 id="dueCount">0,00 €</h2></div><div class="card"><p>Devis en attente</p><h2 id="quoteCount">0</h2></div></div>
+<div class="panel"><h2>Encaissements mensuels TTC</h2><div class="chart" id="cashChart"></div><p class="muted">12 derniers mois · selon la date de paiement.</p></div></section>
+<section class="page" id="clients" hidden><h1>Clients</h1><p class="muted">Gérez les coordonnées de vos clients.</p>
+<div class="panel"><h2 id="formTitle">Ajouter un client</h2><form id="clientForm"><div class="form-grid">
+<label>Prénom<input name="first" required maxlength="80" placeholder="Ex. Jean"></label>
+<label>Nom<input name="last" required maxlength="80" placeholder="Ex. Dupont"></label>
+<label>Téléphone<input name="phone" type="tel" maxlength="40" placeholder="06 00 00 00 00"></label>
+<label>E-mail<input name="email" type="email" maxlength="150" placeholder="client@exemple.fr"></label>
+<label>Adresse<input name="address" maxlength="200" placeholder="Adresse du client"></label>
+</div><div class="actions"><button class="action" type="submit" id="saveClient">Ajouter le client</button><button class="action secondary" type="button" id="cancelEdit" hidden>Annuler</button></div></form><p class="notice" id="clientStatus" role="status"></p></div>
+<div class="panel"><h2>Liste des clients</h2><input class="search" id="searchClients" type="search" placeholder="Rechercher un client..." aria-label="Rechercher un client"><div class="table-wrap"><table><thead><tr><th>Client</th><th>Téléphone</th><th>E-mail</th><th>Adresse</th><th>Actions</th></tr></thead><tbody id="clientRows"></tbody></table></div></div>
+<p class="muted" style="font-size:13px">Version de test : données enregistrées dans ce navigateur uniquement. Utilisez des coordonnées fictives.</p></section>
+<section class="page" id="vehicules" hidden><h1>Véhicules</h1><p class="muted">Enregistrez les véhicules et associez-les à leurs propriétaires.</p>
+<div class="panel"><h2 id="vehicleTitle">Ajouter un véhicule</h2><form id="vehicleForm"><div class="form-grid">
+<label>Propriétaire<select name="owner" required></select></label>
+<label>Immatriculation<input name="plate" required maxlength="30" placeholder="AA-123-AA"></label>
+<label>Marque<input name="brand" required maxlength="60" placeholder="Ex. Peugeot"></label>
+<label>Modèle<input name="model" required maxlength="80" placeholder="Ex. 208"></label>
+<label>Kilométrage (km)<input name="mileage" type="number" min="0" step="1" max="9999999" placeholder="85000"></label>
+<label>Année<input name="year" type="number" min="1886" max="2100" step="1" placeholder="2020"></label>
+<label>Motorisation<select name="fuel"><option value="">Non renseignée</option><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option><option>Autre</option></select></label>
+</div><div class="actions"><button type="submit" class="action" id="saveVehicle">Ajouter le véhicule</button><button type="button" class="action secondary" id="cancelVehicle" hidden>Annuler</button></div></form><p class="notice" id="vehicleStatus" role="status"></p></div>
+<div class="panel"><h2>Liste des véhicules</h2><input class="search" id="searchVehicles" type="search" placeholder="Rechercher un véhicule..." aria-label="Rechercher un véhicule"><div class="table-wrap"><table><thead><tr><th>Immatriculation</th><th>Véhicule</th><th>Propriétaire</th><th>Kilométrage</th><th>Année</th><th>Motorisation</th><th>Actions</th></tr></thead><tbody id="vehicleRows"></tbody></table></div></div><p class="muted" style="font-size:13px">Version de test : utilisez des informations fictives.</p></section>
+<section class="page" id="reparations" hidden><h1>Réparations</h1><p class="muted">Planifiez les interventions et suivez les travaux de l’atelier.</p>
+<div class="panel"><h2 id="repairTitle">Ajouter une réparation</h2><form id="repairForm"><div class="form-grid">
+<label>Véhicule<select name="vehicle" required></select></label>
+<label>Intervention<input name="job" required maxlength="120" placeholder="Ex. Vidange moteur"></label>
+<label>Date de prise en charge<input name="date" type="date" required></label>
+<label>Main-d’œuvre (€)<input name="labor" type="number" min="0" max="1000000" step="0.01" value="0" required></label>
+<label>Pièces (€)<input name="parts" type="number" min="0" max="1000000" step="0.01" value="0" required></label>
+<label>Statut<select name="state"><option>À faire</option><option>En cours</option><option>Terminée</option></select></label>
+<label style="grid-column:1/-1">Notes<textarea name="notes" maxlength="1000" rows="3" placeholder="Diagnostic, pièces à commander, observations..."></textarea></label>
+</div><div class="repair-total">Total estimé : <span id="repairTotal">0,00 €</span></div><div class="actions"><button class="action" type="submit" id="saveRepair">Ajouter la réparation</button><button class="action secondary" type="button" id="cancelRepair" hidden>Annuler</button></div></form><p class="notice" id="repairStatus" role="status"></p></div>
+<div class="panel"><h2>Liste des réparations</h2><div class="form-grid"><input id="searchRepairs" type="search" placeholder="Rechercher une intervention..." aria-label="Rechercher une intervention"><select id="filterRepairs" aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option>À faire</option><option>En cours</option><option>Terminée</option></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Véhicule / client</th><th>Intervention</th><th>Total estimé</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="repairRows"></tbody></table></div></div><p class="muted" style="font-size:13px">Les montants sont des estimations : ils ne constituent pas des factures. Utilisez des données fictives.</p></section>
+<section class="page" id="rdv" hidden><h1>Rendez-vous</h1><p class="muted">Planifiez les visites et interventions de l'atelier.</p>
+<div class="panel"><h2 id="apptTitle">Nouveau rendez-vous</h2><form id="apptForm"><div class="form-grid">
+<label>Véhicule<select name="vehicle" required></select></label><label>Date<input name="date" type="date" required></label><label>Heure<input name="time" type="time" required></label><label>Durée (min)<input name="duration" type="number" min="15" max="480" step="15" value="60" required></label><label>Motif<input name="reason" required maxlength="160"></label><label>Statut<select name="state"><option>Prévu</option><option>Honoré</option><option>Annulé</option></select></label></div><div class="actions"><button class="action" id="saveAppt">Ajouter le rendez-vous</button><button class="action secondary" type="button" id="cancelAppt" hidden>Annuler</button></div></form><p class="notice" id="apptStatus" role="status"></p></div>
+<div class="panel"><div class="calendar-head"><button class="action secondary" id="prevMonth">←</button><h2 id="monthLabel"></h2><button class="action secondary" id="nextMonth">→</button></div><div class="calendar" id="calendar"></div><p class="muted">Cliquez sur un jour pour filtrer la liste et préparer un rendez-vous.</p></div>
+<div class="panel"><h2>Liste des rendez-vous</h2><div class="form-grid"><label>Jour<input type="date" id="apptFilter"></label><label>Recherche<input type="search" id="apptSearch" placeholder="Véhicule, client, motif"></label></div><div class="actions"><button class="action secondary" id="allAppts">Afficher tous les jours</button></div><div class="table-wrap"><table><thead><tr><th>Date / heure</th><th>Véhicule / client</th><th>Motif</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="apptRows"></tbody></table></div></div></section>
+<section class="page" id="factures" hidden><h1>Devis et factures</h1><p class="muted">Documents de démonstration, calculs et suivi des règlements.</p>
+<div class="panel"><h2 id="docTitle">Nouveau document</h2><form id="docForm"><div class="form-grid"><label>Type<select name="type"><option>Devis</option><option>Facture</option></select></label><label>Véhicule<select name="vehicle" required></select></label><label>Réparation à reprendre (facultatif)<select id="docRepair"><option value="">Saisie manuelle</option></select></label><label>Date<input name="date" type="date" required></label><label>Échéance / validité<input name="due" type="date" required></label><label>TVA (%)<input name="vat" type="number" min="0" max="100" step="0.1" value="20" required></label><label style="grid-column:1/-1">Description<textarea name="description" rows="2" required maxlength="1000"></textarea></label><label>Main-d’œuvre HT (€)<input name="labor" type="number" min="0" max="1000000" step="0.01" value="0" required></label><label>Pièces HT (€)<input name="parts" type="number" min="0" max="1000000" step="0.01" value="0" required></label><label>Statut<select name="state" required></select></label><label id="paidLabel" hidden>Date de paiement<input name="paid" type="date"></label></div><div class="repair-total" id="docTotal"></div><div class="actions"><button class="action" id="saveDoc">Créer le document</button><button class="action secondary" type="button" id="cancelDoc" hidden>Annuler</button></div></form><p class="notice" id="docStatus" role="status"></p></div>
+<div class="panel"><h2>Documents enregistrés</h2><div class="form-grid"><input type="search" id="docSearch" placeholder="Numéro, client, véhicule..."><select id="docFilter"><option value="">Tous les documents</option><option>Devis</option><option>Facture</option></select></div><div class="table-wrap"><table><thead><tr><th>Document</th><th>Client / véhicule</th><th>Date</th><th>Total TTC</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="docRows"></tbody></table></div><p class="muted">Imprimer / PDF ouvre un document de test, non valable fiscalement. Pas de facturation électronique ni de comptabilité certifiée.</p></div></section>
+<section class="page" id="parametres" hidden><h1>Paramètres</h1><p class="muted">Personnalisez votre atelier et protégez vos données de test.</p><div class="panel"><h2>Identité du garage</h2><form id="shopForm"><div class="form-grid"><label>Nom du garage<input name="name" required maxlength="120"></label><label>Adresse<input name="address" maxlength="240"></label><label>Téléphone<input name="phone" maxlength="40"></label><label>E-mail<input type="email" name="email" maxlength="150"></label><label>SIRET (facultatif)<input name="siret" maxlength="14" pattern="[0-9]{14}"></label><label>Numéro de TVA (facultatif)<input name="vatId" maxlength="40"></label></div><div class="actions"><button class="action">Enregistrer les paramètres</button></div></form><p class="notice" id="shopStatus" role="status"></p></div><div class="panel"><h2>Sauvegarde et restauration</h2><p>Exportez les données dans un fichier JSON. L'import remplace toutes les données de cette version.</p><div class="actions"><button class="action" id="exportData">Exporter la sauvegarde</button><button class="action secondary" id="importData">Importer une sauvegarde</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><p class="notice" id="backupStatus" role="status"></p><p class="muted">Les informations restent dans ce navigateur. Ce prototype ne dispose ni de compte sécurisé ni de synchronisation entre appareils. N'utilisez pas de données personnelles réelles.</p></div></section>
+</main>
 <script>
-function ouvrir(id) {
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-    });
-    document.getElementById(id).classList.add('active');
-}
-</script>
+const buttons = document.querySelectorAll('nav button[data-page]');
+const pages = document.querySelectorAll('.page');
+buttons.forEach(button => button.addEventListener('click', () => {
+  pages.forEach(page => { page.hidden = page.id !== button.dataset.page; });
+  buttons.forEach(item => { item.classList.toggle('active', item === button); });
+}));
 
+const key = 'garagepro.clients.v2';
+const form = document.getElementById('clientForm');
+const status = document.getElementById('clientStatus');
+let clients = [], editing = null, storageOK = true;
+try { const raw=localStorage.getItem(key); if(raw){const saved=JSON.parse(raw); if(!Array.isArray(saved))throw Error('Format'); clients=saved;} } catch(e){storageOK=false; message('Stockage indisponible ou illisible : les données de test ne seront pas sauvegardées.',true);}
+function message(text, error=false){status.textContent=text;status.classList.toggle('error',error);}
+function persist(next){if(!storageOK){clients=next;return false;}try{localStorage.setItem(key,JSON.stringify(next));clients=next;return true;}catch(e){clients=next;storageOK=false;return false;}}
+function resetForm(){editing=null;form.reset();document.getElementById('formTitle').textContent='Ajouter un client';document.getElementById('saveClient').textContent='Ajouter le client';document.getElementById('cancelEdit').hidden=true;}
+function render(){const query=document.getElementById('searchClients').value.toLowerCase().trim();const rows=document.getElementById('clientRows');rows.replaceChildren();document.getElementById('clientCount').textContent=clients.length;refreshVehicles();
+const visible=clients.filter(c=>[c.first,c.last,c.phone,c.email,c.address].join(' ').toLowerCase().includes(query));
+if(!visible.length){const tr=rows.insertRow();const td=tr.insertCell();td.colSpan=5;td.textContent=query?'Aucun résultat.':'Aucun client enregistré.';td.className='muted';return;}
+visible.forEach(c=>{const tr=rows.insertRow();[c.first+' '+c.last,c.phone,c.email,c.address].forEach(v=>{tr.insertCell().textContent=v||'—';});const actions=tr.insertCell();const edit=document.createElement('button');edit.type='button';edit.className='action secondary';edit.textContent='Modifier';edit.onclick=()=>{editing=c.id;['first','last','phone','email','address'].forEach(n=>form.elements[n].value=c[n]||'');document.getElementById('formTitle').textContent='Modifier le client';document.getElementById('saveClient').textContent='Enregistrer';document.getElementById('cancelEdit').hidden=false;message('');form.elements.first.focus();};const del=document.createElement('button');del.type='button';del.className='action danger';del.textContent='Supprimer';del.style.marginLeft='6px';del.onclick=()=>{if(vehicles.some(v=>v.owner===c.id)){message('Ce client possède un véhicule. Supprimez ou réattribuez d’abord ses véhicules.',true);return;}if(!confirm('Supprimer ce client ?'))return;const ok=persist(clients.filter(x=>x.id!==c.id));if(editing===c.id)resetForm();render();message(ok?'Client supprimé.':'Client supprimé pour cette session uniquement.',!ok);};actions.append(edit,del);});}
+form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));Object.keys(data).forEach(k=>data[k]=data[k].trim());if(!data.first||!data.last){message('Renseignez le prénom et le nom.',true);return;}const record={...data,id:editing|| (globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2))};const wasEditing=editing!==null;const ok=persist(wasEditing?clients.map(c=>c.id===editing?record:c):[...clients,record]);resetForm();render();message(ok?(wasEditing?'Client modifié.':'Client ajouté.'):'Modification conservée pour cette session uniquement : sauvegarde indisponible.',!ok);});
+document.getElementById('cancelEdit').addEventListener('click',()=>{resetForm();message('');});document.getElementById('searchClients').addEventListener('input',render);
+
+const vehicleKey='garagepro.vehicles.v3';
+const vf=document.getElementById('vehicleForm');
+let vehicles=[], vehicleEditing=null, vehicleStorageOK=true;
+function vehicleMessage(text,error=false){const el=document.getElementById('vehicleStatus');el.textContent=text;el.classList.toggle('error',error);}
+try{const raw=localStorage.getItem(vehicleKey);if(raw){const data=JSON.parse(raw);if(!Array.isArray(data))throw Error('Format');vehicles=data;}}catch(e){vehicleStorageOK=false;vehicleMessage('Stockage indisponible ou illisible : les modifications ne seront pas sauvegardées.',true);}
+function persistVehicles(next){vehicles=next;if(!vehicleStorageOK)return false;try{localStorage.setItem(vehicleKey,JSON.stringify(next));return true;}catch(e){vehicleStorageOK=false;return false;}}
+function ownerName(id){const c=clients.find(c=>c.id===id);return c?c.first+' '+c.last:'Propriétaire introuvable';}
+function refreshVehicles(){
+ const select=vf.elements.owner;const old=select.value;
+ select.replaceChildren(new Option(clients.length?'Sélectionnez un client':'Ajoutez d’abord un client',''));
+ clients.forEach(c=>select.add(new Option(c.first+' '+c.last,c.id)));
+ if(clients.some(c=>c.id===old))select.value=old;
+ document.getElementById('saveVehicle').disabled=!clients.length;
+ document.getElementById('vehicleCount').textContent=vehicles.length;
+ document.getElementById('activity').textContent=clients.length||vehicles.length?`${clients.length} client(s) et ${vehicles.length} véhicule(s) enregistré(s).`:'Aucune activité pour le moment.';
+ renderVehicles();
+ refreshRepairs();
+}
+function resetVehicle(){vehicleEditing=null;vf.reset();document.getElementById('vehicleTitle').textContent='Ajouter un véhicule';document.getElementById('saveVehicle').textContent='Ajouter le véhicule';document.getElementById('cancelVehicle').hidden=true;}
+function renderVehicles(){
+ const query=document.getElementById('searchVehicles').value.toLowerCase().trim();
+ const rows=document.getElementById('vehicleRows');rows.replaceChildren();
+ const visible=vehicles.filter(v=>[v.plate,v.brand,v.model,ownerName(v.owner),v.mileage,v.year,v.fuel].join(' ').toLowerCase().includes(query));
+ if(!visible.length){const td=rows.insertRow().insertCell();td.colSpan=7;td.textContent=query?'Aucun résultat.':'Aucun véhicule enregistré.';td.className='muted';return;}
+ visible.forEach(v=>{const tr=rows.insertRow();[v.plate,v.brand+' '+v.model,ownerName(v.owner),v.mileage===''||v.mileage==null?'—':Number(v.mileage).toLocaleString('fr-FR')+' km',v.year,v.fuel].forEach(value=>tr.insertCell().textContent=value||'—');const actions=tr.insertCell();
+ const edit=document.createElement('button');edit.type='button';edit.className='action secondary';edit.textContent='Modifier';edit.onclick=()=>{vehicleEditing=v.id;['owner','plate','brand','model','mileage','year','fuel'].forEach(n=>vf.elements[n].value=v[n]??'');document.getElementById('vehicleTitle').textContent='Modifier le véhicule';document.getElementById('saveVehicle').textContent='Enregistrer';document.getElementById('cancelVehicle').hidden=false;vehicleMessage('');vf.elements.plate.focus();};
+ const del=document.createElement('button');del.type='button';del.className='action danger';del.textContent='Supprimer';del.style.marginLeft='6px';del.onclick=()=>{if(repairs.some(r=>r.vehicle===v.id)||appts.some(r=>r.vehicle===v.id)||docs.some(r=>r.vehicle===v.id)){vehicleMessage('Ce véhicule est lié à des réparations, rendez-vous ou documents. Supprimez ou réattribuez ces éléments en premier.',true);return;}if(!confirm('Supprimer ce véhicule ?'))return;const ok=persistVehicles(vehicles.filter(x=>x.id!==v.id));if(vehicleEditing===v.id)resetVehicle();refreshVehicles();vehicleMessage(ok?'Véhicule supprimé.':'Suppression pour cette session uniquement.',!ok);};actions.append(edit,del);});
+}
+function normalizePlate(p){return p.toUpperCase().replace(/[^A-Z0-9]/g,'');}
+vf.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(vf));Object.keys(data).forEach(k=>data[k]=data[k].trim());data.plate=data.plate.toUpperCase();if(!clients.some(c=>c.id===data.owner)||!normalizePlate(data.plate)||!data.brand||!data.model){vehicleMessage('Renseignez le propriétaire, l’immatriculation, la marque et le modèle.',true);return;}if(vehicles.some(v=>v.id!==vehicleEditing&&normalizePlate(v.plate)===normalizePlate(data.plate))){vehicleMessage('Cette immatriculation existe déjà.',true);return;}const record={...data,id:vehicleEditing||(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2))};const wasEditing=vehicleEditing!==null;const ok=persistVehicles(wasEditing?vehicles.map(v=>v.id===vehicleEditing?record:v):[...vehicles,record]);resetVehicle();refreshVehicles();vehicleMessage(ok?(wasEditing?'Véhicule modifié.':'Véhicule ajouté.'):'Modification pour cette session uniquement : sauvegarde indisponible.',!ok);});
+document.getElementById('cancelVehicle').addEventListener('click',()=>{resetVehicle();vehicleMessage('');});
+document.getElementById('searchVehicles').addEventListener('input',renderVehicles);
+const repairKey='garagepro.repairs.v4';
+const rf=document.getElementById('repairForm');
+const states=['À faire','En cours','Terminée'];
+let repairs=[], repairEditing=null, repairStorageOK=true;
+function repairMessage(text,error=false){const el=document.getElementById('repairStatus');el.textContent=text;el.classList.toggle('error',error);}
+try{const raw=localStorage.getItem(repairKey);if(raw){const data=JSON.parse(raw);if(!Array.isArray(data))throw Error('Format');repairs=data;}}catch(e){repairStorageOK=false;repairMessage('Stockage indisponible ou illisible : les modifications ne seront pas sauvegardées.',true);}
+function persistRepairs(next){repairs=next;if(!repairStorageOK)return false;try{localStorage.setItem(repairKey,JSON.stringify(next));return true;}catch(e){repairStorageOK=false;return false;}}
+function money(n){return n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});}
+function cents(n){return Math.round(Number(n)*100);}
+function total(r){return (cents(r.labor)+cents(r.parts))/100;}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function vehicleName(id){const v=vehicles.find(v=>v.id===id);return v?`${v.plate} — ${v.brand} ${v.model} — ${ownerName(v.owner)}`:'Véhicule introuvable';}
+function updateRepairTotal(){document.getElementById('repairTotal').textContent=money(total({labor:rf.elements.labor.value,parts:rf.elements.parts.value}));}
+function refreshRepairs(){const select=rf.elements.vehicle;const old=select.value;select.replaceChildren(new Option(vehicles.length?'Sélectionnez un véhicule':'Ajoutez d’abord un véhicule',''));vehicles.forEach(v=>select.add(new Option(vehicleName(v.id),v.id)));if(vehicles.some(v=>v.id===old))select.value=old;document.getElementById('saveRepair').disabled=!vehicles.length;document.getElementById('repairCount').textContent=repairs.filter(r=>r.state==='En cours').length;document.getElementById('activity').textContent=clients.length||vehicles.length||repairs.length?`${clients.length} client(s), ${vehicles.length} véhicule(s) et ${repairs.length} réparation(s) enregistré(s).`:'Aucune activité pour le moment.';renderRepairs();refreshExtra();}
+function resetRepair(){repairEditing=null;rf.reset();rf.elements.date.value=today();document.getElementById('repairTitle').textContent='Ajouter une réparation';document.getElementById('saveRepair').textContent='Ajouter la réparation';document.getElementById('cancelRepair').hidden=true;updateRepairTotal();}
+function renderRepairs(){const rows=document.getElementById('repairRows');rows.replaceChildren();const query=document.getElementById('searchRepairs').value.trim().toLowerCase();const filter=document.getElementById('filterRepairs').value;const visible=repairs.filter(r=>(!filter||r.state===filter)&&[vehicleName(r.vehicle),r.job,r.notes,r.date,r.state].join(' ').toLowerCase().includes(query)).sort((a,b)=>b.date.localeCompare(a.date));if(!visible.length){const td=rows.insertRow().insertCell();td.colSpan=6;td.className='muted';td.textContent=query||filter?'Aucun résultat.':'Aucune réparation enregistrée.';return;}
+visible.forEach(r=>{const tr=rows.insertRow();tr.insertCell().textContent=r.date.split('-').reverse().join('/');tr.insertCell().textContent=vehicleName(r.vehicle);const desc=tr.insertCell();desc.className='repair-desc';desc.textContent=r.job;if(r.notes){const small=document.createElement('div');small.className='muted';small.style.fontSize='12px';small.textContent=r.notes;desc.append(small);}tr.insertCell().textContent=money(total(r));const badge=document.createElement('span');badge.className='state '+({'À faire':'state-todo','En cours':'state-progress','Terminée':'state-done'}[r.state]||'');badge.textContent=r.state;tr.insertCell().append(badge);const actions=tr.insertCell();const edit=document.createElement('button');edit.type='button';edit.className='action secondary';edit.textContent='Modifier';edit.onclick=()=>{repairEditing=r.id;['vehicle','job','date','labor','parts','state','notes'].forEach(n=>rf.elements[n].value=r[n]??'');document.getElementById('repairTitle').textContent='Modifier la réparation';document.getElementById('saveRepair').textContent='Enregistrer';document.getElementById('cancelRepair').hidden=false;repairMessage('');updateRepairTotal();rf.elements.job.focus();};const del=document.createElement('button');del.type='button';del.className='action danger';del.textContent='Supprimer';del.style.marginLeft='6px';del.onclick=()=>{if(!confirm('Supprimer cette réparation ?'))return;const ok=persistRepairs(repairs.filter(x=>x.id!==r.id));if(repairEditing===r.id)resetRepair();refreshRepairs();repairMessage(ok?'Réparation supprimée.':'Suppression pour cette session uniquement.',!ok);};actions.append(edit,del);});}
+rf.addEventListener('input',updateRepairTotal);
+rf.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(rf));Object.keys(data).forEach(k=>data[k]=data[k].trim());if(!vehicles.some(v=>v.id===data.vehicle)||!data.job||!data.date||!states.includes(data.state)||['labor','parts'].some(n=>!data[n]||!Number.isFinite(Number(data[n]))||Number(data[n])<0||Number(data[n])>1000000)){repairMessage('Vérifiez le véhicule, l’intervention, la date et les montants.',true);return;}const record={...data,id:repairEditing||(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2))};const wasEditing=repairEditing!==null;const ok=persistRepairs(wasEditing?repairs.map(r=>r.id===repairEditing?record:r):[...repairs,record]);resetRepair();refreshRepairs();repairMessage(ok?(wasEditing?'Réparation modifiée.':'Réparation ajoutée.'):'Modification pour cette session uniquement : sauvegarde indisponible.',!ok);});
+document.getElementById('cancelRepair').addEventListener('click',()=>{resetRepair();repairMessage('');});
+document.getElementById('searchRepairs').addEventListener('input',renderRepairs);document.getElementById('filterRepairs').addEventListener('change',renderRepairs);
+const $=id=>document.getElementById(id), af=$('apptForm'), df=$('docForm'), sf=$('shopForm');
+const extraKey='garagepro.extra.v5';
+let appts=[],docs=[],shop={name:'GaragePro',address:'',phone:'',email:'',siret:'',vatId:''},seq=0,ae=null,de=null;
+let month=new Date();month.setDate(1);
+try{const x=JSON.parse(localStorage.getItem(extraKey)||'null');if(x){appts=x.appts||[];docs=x.docs||[];shop={...shop,...x.shop};seq=x.seq||0;}}catch(e){notify('backupStatus','Impossible de lire les données locales.',true);}
+function notify(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle('error',error);}
+function uid(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
+function extraSave(id,msg){try{localStorage.setItem(extraKey,JSON.stringify({appts,docs,shop,seq}));notify(id,msg);}catch(e){notify(id,'Modification en mémoire uniquement : stockage indisponible. Exportez une sauvegarde.',true);}}
+function values(f){return Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]));}
+function fmtDate(d){return d?d.split('-').reverse().join('/'):'—';}
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function cell(row,v){row.insertCell().textContent=v||'—';}
+function btn(parent,label,fn,cls='secondary'){const b=document.createElement('button');b.type='button';b.className='action '+cls;b.textContent=label;b.onclick=fn;parent.append(b);return b;}
+function emptyRows(t,n,msg){if(!t.rows.length){const c=t.insertRow().insertCell();c.colSpan=n;c.className='muted';c.textContent=msg;}}
+function vehicleOptions(f){const el=f.elements.vehicle,old=el.value;el.replaceChildren(new Option(vehicles.length?'Sélectionnez un véhicule':'Ajoutez d’abord un véhicule',''));vehicles.forEach(v=>el.add(new Option(vehicleName(v.id),v.id)));el.value=vehicles.some(v=>v.id===old)?old:'';}
+function refreshExtra(){vehicleOptions(af);vehicleOptions(df);$('saveAppt').disabled=!vehicles.length;$('saveDoc').disabled=!vehicles.length;repairOptions();renderAppts();renderDocs();renderCalendar();renderCash();}
+function resetAppt(){ae=null;af.reset();af.elements.date.value=$('apptFilter').value||today();af.elements.time.value='09:00';$('apptTitle').textContent='Nouveau rendez-vous';$('saveAppt').textContent='Ajouter le rendez-vous';$('cancelAppt').hidden=true;}
+function renderCalendar(){const c=$('calendar');c.replaceChildren();$('monthLabel').textContent=month.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].forEach(v=>{const e=document.createElement('div');e.className='cal-week';e.textContent=v;c.append(e);});const first=(month.getDay()+6)%7;for(let i=0;i<first;i++)c.append(document.createElement('div'));const last=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();for(let day=1;day<=last;day++){const d=dateKey(new Date(month.getFullYear(),month.getMonth(),day));const b=document.createElement('button');b.type='button';b.className='cal-day'+(d===today()?' today':'')+(d===$('apptFilter').value?' selected':'');b.textContent=day;const n=appts.filter(a=>a.date===d&&a.state!=='Annulé').length;if(n){const span=document.createElement('span');span.textContent=n+' RDV';b.append(span);}b.onclick=()=>{$('apptFilter').value=d;af.elements.date.value=d;renderAppts();renderCalendar();};c.append(b);}}
+function renderAppts(){const t=$('apptRows');t.replaceChildren();const q=$('apptSearch').value.toLowerCase(),d=$('apptFilter').value;appts.filter(a=>(!d||a.date===d)&&[vehicleName(a.vehicle),a.reason,a.state].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(a=>{const r=t.insertRow();[fmtDate(a.date)+' à '+a.time+' · '+a.duration+' min',vehicleName(a.vehicle),a.reason,a.state].forEach(v=>cell(r,v));const c=r.insertCell();btn(c,'Modifier',()=>{ae=a.id;Object.keys(a).forEach(k=>{if(af.elements[k])af.elements[k].value=a[k];});$('apptTitle').textContent='Modifier le rendez-vous';$('saveAppt').textContent='Enregistrer';$('cancelAppt').hidden=false;af.scrollIntoView({behavior:'smooth'});});btn(c,'Supprimer',()=>{if(confirm('Supprimer ce rendez-vous ?')){appts=appts.filter(x=>x.id!==a.id);if(ae===a.id)resetAppt();extraSave('apptStatus','Rendez-vous supprimé.');refreshExtra();}},'danger');});emptyRows(t,5,'Aucun rendez-vous.');}
+af.onsubmit=e=>{e.preventDefault();const a=values(af);if(!vehicles.some(v=>v.id===a.vehicle)||!a.reason)return notify('apptStatus','Vérifiez le véhicule et le motif.',true);const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3));const start=mins(a.time),end=start+Number(a.duration);if(end>1440)return notify('apptStatus','Le rendez-vous doit se terminer le même jour.',true);if(a.state==='Prévu'&&appts.some(x=>x.id!==ae&&x.state==='Prévu'&&x.date===a.date&&start<mins(x.time)+Number(x.duration)&&end>mins(x.time))&&!confirm('Un rendez-vous est déjà prévu sur ce créneau. Enregistrer quand même ?'))return;const x={...a,id:ae||uid()};appts=ae?appts.map(v=>v.id===ae?x:v):[...appts,x];$('apptFilter').value='';month=new Date(a.date+'T12:00:00');month.setDate(1);resetAppt();extraSave('apptStatus','Rendez-vous enregistré.');refreshExtra();};
+$('cancelAppt').onclick=resetAppt;$('prevMonth').onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar();};$('nextMonth').onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar();};$('allAppts').onclick=()=>{$('apptFilter').value='';renderAppts();renderCalendar();};$('apptFilter').oninput=()=>{renderAppts();renderCalendar();};$('apptSearch').oninput=renderAppts;
+const docStates={Devis:['En attente','Accepté','Refusé'],Facture:['À payer','Payée']};
+function amounts(d){const ht=cents(d.labor)+cents(d.parts);const vat=Math.round(ht*Number(d.vat)/100);return {ht:ht/100,vat:vat/100,ttc:(ht+vat)/100};}
+function docState(){const prev=df.elements.state.value;df.elements.state.replaceChildren(...docStates[df.elements.type.value].map(v=>new Option(v)));if(docStates[df.elements.type.value].includes(prev))df.elements.state.value=prev;paidState();}
+function paidState(){const paid=df.elements.type.value==='Facture'&&df.elements.state.value==='Payée';$('paidLabel').hidden=!paid;df.elements.paid.required=paid;if(paid&&!df.elements.paid.value)df.elements.paid.value=today();}
+function updateDocTotal(){const a=amounts(values(df));$('docTotal').textContent=`HT : ${money(a.ht)}  •  TVA : ${money(a.vat)}  •  TTC : ${money(a.ttc)}`;}
+function repairOptions(){const old=$('docRepair').value;$('docRepair').replaceChildren(new Option('Saisie manuelle',''));repairs.forEach(r=>$('docRepair').add(new Option(r.job+' — '+vehicleName(r.vehicle),r.id)));$('docRepair').value=repairs.some(r=>r.id===old)?old:'';}
+$('docRepair').onchange=()=>{const r=repairs.find(r=>r.id===$('docRepair').value);if(r){df.elements.vehicle.value=r.vehicle;df.elements.description.value=r.job;df.elements.labor.value=r.labor;df.elements.parts.value=r.parts;updateDocTotal();}};
+function resetDoc(){de=null;df.reset();$('docRepair').value='';df.elements.type.value='Devis';df.elements.date.value=today();const end=new Date();end.setDate(end.getDate()+30);df.elements.due.value=dateKey(end);docState();updateDocTotal();$('docTitle').textContent='Nouveau document';$('saveDoc').textContent='Créer le document';$('cancelDoc').hidden=true;df.elements.type.disabled=false;}
+function snapshot(d){const v=vehicles.find(v=>v.id===d.vehicle);const c=clients.find(c=>c.id===v?.owner);return {client:c?{...c}:{},vehicle:v?{...v}:{},shop:{...shop}};}
+function docName(d){return d.snapshot?.client?.first?`${d.snapshot.client.first} ${d.snapshot.client.last} · ${d.snapshot.vehicle.plate}`:vehicleName(d.vehicle);}
+function fillDoc(d,convert=false){de=convert?null:d.id;df.elements.type.disabled=false;df.elements.type.value=convert?'Facture':d.type;docState();for(const k of ['vehicle','date','due','vat','description','labor','parts','state','paid'])if(df.elements[k])df.elements[k].value=d[k]??'';if(convert){df.elements.date.value=today();const e=new Date();e.setDate(e.getDate()+30);df.elements.due.value=dateKey(e);df.elements.state.value='À payer';df.elements.paid.value='';}df.elements.type.disabled=!convert;paidState();updateDocTotal();$('docTitle').textContent=convert?'Créer une facture à partir du devis':'Modifier le document de test';$('saveDoc').textContent='Enregistrer';$('cancelDoc').hidden=false;df.scrollIntoView({behavior:'smooth'});}
+function renderDocs(){const t=$('docRows');t.replaceChildren();const q=$('docSearch').value.toLowerCase(),f=$('docFilter').value;docs.filter(d=>(!f||d.type===f)&&[d.number,d.description,docName(d)].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||b.number.localeCompare(a.number)).forEach(d=>{const r=t.insertRow();[d.type+' '+d.number,docName(d),fmtDate(d.date),money(amounts(d).ttc),d.state].forEach(v=>cell(r,v));const c=r.insertCell();btn(c,'Modifier',()=>fillDoc(d));btn(c,'Imprimer / PDF',()=>printDoc(d));if(d.type==='Devis')btn(c,'Créer facture',()=>fillDoc(d,true));btn(c,'Supprimer',()=>{if(confirm('Supprimer ce document de test ?')){docs=docs.filter(x=>x.id!==d.id);if(de===d.id)resetDoc();extraSave('docStatus','Document supprimé.');refreshExtra();}},'danger');});emptyRows(t,6,'Aucun document.');}
+df.onsubmit=e=>{e.preventDefault();const d=values(df);d.type=df.elements.type.value;if(!vehicles.some(v=>v.id===d.vehicle)||!d.description||!docStates[d.type]?.includes(d.state)||d.due<d.date)return notify('docStatus','Vérifiez les champs et la date d’échéance.',true);if(d.state==='Payée'&&(!d.paid||d.paid<d.date||d.paid>today()))return notify('docStatus','La date de paiement doit être comprise entre la date du document et aujourd’hui.',true);if(d.state!=='Payée')d.paid='';const old=docs.find(x=>x.id===de);const x={...d,id:de||uid(),number:old?.number||`${d.type==='Devis'?'DEV':'FAC'}-${d.date.slice(0,4)}-${String(++seq).padStart(4,'0')}`,snapshot:snapshot(d)};docs=de?docs.map(v=>v.id===de?x:v):[...docs,x];resetDoc();extraSave('docStatus','Document enregistré.');refreshExtra();};
+df.elements.type.onchange=docState;df.elements.state.onchange=paidState;df.oninput=updateDocTotal;$('cancelDoc').onclick=resetDoc;$('docSearch').oninput=renderDocs;$('docFilter').onchange=renderDocs;
+function printDoc(d){const w=window.open('','_blank');if(!w)return notify('docStatus','Autorisez les fenêtres pop-up pour imprimer.',true);const h=w.document;h.title=d.number;const style=h.createElement('style');style.textContent='body{font:16px Arial;margin:40px;color:#172033}h1{color:#2563eb}p{white-space:pre-wrap}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #ccc;text-align:left}.warn{color:#9a3412;font-weight:bold} @media print{button{display:none}}';h.head.append(style);const add=(tag,t,parent=h.body)=>{const e=h.createElement(tag);e.textContent=t;parent.append(e);return e;};const snap=d.snapshot||snapshot(d),g=snap.shop,c=snap.client,v=snap.vehicle,a=amounts(d);add('h1',d.type+' '+d.number);add('p','DOCUMENT DE DÉMONSTRATION — NON VALABLE FISCALEMENT').className='warn';add('p',[g.name,g.address,g.phone,g.email,g.siret?'SIRET : '+g.siret:'',g.vatId?'TVA : '+g.vatId:''].filter(Boolean).join('\n'));add('h2','Client et véhicule');add('p',[c.first+' '+c.last,c.address,c.email,v.plate+' · '+v.brand+' '+v.model].filter(Boolean).join('\n'));add('p','Date : '+fmtDate(d.date)+' | Échéance : '+fmtDate(d.due)+' | '+d.state);add('h2','Intervention');add('p',d.description);const table=add('table','');[['Main-d’œuvre HT',money(Number(d.labor))],['Pièces HT',money(Number(d.parts))],['Total HT',money(a.ht)],['TVA '+d.vat+' %',money(a.vat)],['Total TTC',money(a.ttc)]].forEach(([k,val])=>{const r=add('tr','',table);add('td',k,r);add('td',val,r);});if(d.paid)add('p','Payée le '+fmtDate(d.paid));const b=add('button','Imprimer / Enregistrer en PDF');b.onclick=()=>w.print();}
+function renderCash(){const paid=docs.filter(d=>d.type==='Facture'&&d.state==='Payée'),due=docs.filter(d=>d.type==='Facture'&&d.state==='À payer');const sum=arr=>arr.reduce((s,d)=>s+cents(amounts(d).ttc),0)/100;$('cashCount').textContent=money(sum(paid));$('dueCount').textContent=money(sum(due));$('quoteCount').textContent=docs.filter(d=>d.type==='Devis'&&d.state==='En attente').length;$('upcomingCount').textContent=appts.filter(a=>a.state==='Prévu'&&a.date>=today()).length;const now=new Date(),months=[];for(let i=11;i>=0;i--){const dt=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({name:dt.toLocaleDateString('fr-FR',{month:'short'}),val:sum(paid.filter(d=>d.paid?.startsWith(dateKey(dt).slice(0,7))))});}const max=Math.max(1,...months.map(x=>x.val)),chart=$('cashChart');chart.replaceChildren();months.forEach(m=>{const col=document.createElement('div');col.className='chart-col';const val=document.createElement('div');val.className='chart-value';val.textContent=m.val?Math.round(m.val)+' €':'0';const space=document.createElement('div');space.className='chart-barspace';const bar=document.createElement('div');bar.className='chart-bar';bar.style.height=(m.val/max*100)+'%';bar.title=money(m.val);space.append(bar);const label=document.createElement('div');label.className='chart-label';label.textContent=m.name;col.append(val,space,label);chart.append(col);});}
+function fillShop(){Object.keys(shop).forEach(k=>{if(sf.elements[k])sf.elements[k].value=shop[k];});}
+sf.onsubmit=e=>{e.preventDefault();shop=values(sf);extraSave('shopStatus','Paramètres enregistrés.');};
+$('exportData').onclick=()=>{const data={format:'GaragePro',version:5,clients,vehicles,repairs,appts,docs,shop,seq};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='GaragePro-sauvegarde-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('backupStatus','Sauvegarde exportée.');};
+$('importData').onclick=()=>$('importFile').click();
+$('importFile').onchange=async()=>{const f=$('importFile').files[0];if(!f)return;try{const x=JSON.parse(await f.text());const valid=(arr,fields)=>Array.isArray(arr)&&arr.every(r=>r&&typeof r==='object'&&fields.every(k=>typeof r[k]==='string'))&&new Set(arr.map(r=>r.id)).size===arr.length;const num=(r,ks)=>ks.every(k=>r[k]!==''&&Number.isFinite(Number(r[k]))&&Number(r[k])>=0);if(x.format!=='GaragePro'||x.version!==5||!valid(x.clients,['id','first','last','phone','email','address'])||!valid(x.vehicles,['id','owner','plate','brand','model','mileage','year','fuel'])||!valid(x.repairs,['id','vehicle','job','date','labor','parts','state','notes'])||!valid(x.appts,['id','vehicle','date','time','duration','reason','state'])||!valid(x.docs,['id','vehicle','type','number','date','due','description','labor','parts','vat','state','paid'])||!x.shop||typeof x.shop.name!=='string'||!Number.isSafeInteger(x.seq)||x.seq<0||!x.vehicles.every(v=>x.clients.some(c=>c.id===v.owner))||![...x.repairs,...x.appts,...x.docs].every(r=>x.vehicles.some(v=>v.id===r.vehicle))||!x.repairs.every(r=>num(r,['labor','parts'])&&states.includes(r.state))||!x.docs.every(r=>num(r,['labor','parts','vat'])&&docStates[r.type]?.includes(r.state)&&r.snapshot&&r.snapshot.client&&r.snapshot.vehicle&&r.snapshot.shop)||!x.appts.every(r=>num(r,['duration'])))throw Error('Format invalide');if(!confirm('Remplacer toutes les données actuelles par cette sauvegarde ?'))return;storageOK=vehicleStorageOK=repairStorageOK=true;const ok=[persist(x.clients),persistVehicles(x.vehicles),persistRepairs(x.repairs)].every(Boolean);appts=x.appts;docs=x.docs;shop=x.shop;seq=x.seq;resetForm();resetVehicle();resetRepair();resetAppt();resetDoc();fillShop();render();extraSave('backupStatus',ok?'Sauvegarde restaurée.':'Restauration en mémoire : stockage partiellement indisponible.');}catch(e){notify('backupStatus','Import impossible : fichier de sauvegarde invalide ou incompatible.',true);}finally{$('importFile').value='';}};
+
+resetRepair();resetAppt();resetDoc();fillShop();render();
+</script>
 </body>
 </html>
