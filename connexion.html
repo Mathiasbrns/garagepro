@@ -351,7 +351,7 @@ async function initAuth(){
  db=createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  }catch(e){authMessage("Service de connexion indisponible.");return;}
  db.auth.onAuthStateChange((event,session)=>{
- if(event==='PASSWORD_RECOVERY'&&!booted){recovery=true;document.getElementById('authTitle').textContent="Nouveau mot de passe";submit.textContent="Enregistrer le mot de passe";password.autocomplete="new-password";authMessage("Choisissez au moins 12 caractères.");}
+ if(event==='PASSWORD_RECOVERY'&&!booted){recovery=true;email.required=false;email.closest('label').hidden=true;document.getElementById('authTitle').textContent="Nouveau mot de passe";submit.textContent="Enregistrer le mot de passe";password.autocomplete="new-password";authMessage("Choisissez au moins 12 caractères.");}
  if(booted&&(!session||session.user.id!==currentUser)){active=false;workspace.hidden=true;location.replace(location.pathname);}
  });
  busy(false);authMessage("Connectez-vous ou créez votre compte.");
