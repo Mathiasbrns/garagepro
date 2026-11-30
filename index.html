@@ -11,22 +11,94 @@
 .repair-total{margin-top:18px;padding:14px;background:#eff6ff;border-radius:8px;color:#1d4ed8;font-weight:bold}.state{display:inline-block;border-radius:6px;padding:5px 8px;font-weight:bold;font-size:12px;white-space:nowrap}.state-todo{background:#f1f5f9;color:#475569}.state-progress{background:#fef3c7;color:#92400e}.state-done{background:#dcfce7;color:#166534}textarea{display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin-top:7px;resize:vertical}.repair-desc{max-width:260px;overflow-wrap:anywhere;white-space:pre-wrap}
 
 .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.calendar-head h2{margin:0;text-transform:capitalize}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-day{border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;min-height:66px;text-align:left;padding:7px;cursor:pointer;color:#0f172a;font:inherit}.cal-day:hover,.cal-day.selected{border-color:#2563eb;background:#eff6ff}.cal-day.today{font-weight:bold;color:#2563eb}.cal-day span{display:block;font-size:11px;color:#475569;margin-top:4px}.cal-week{text-align:center;font-size:12px;color:#64748b;padding:5px}.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;min-height:180px;align-items:end;overflow:auto}.chart-col{display:flex;align-items:center;flex-direction:column;min-width:32px;gap:5px}.chart-barspace{height:125px;width:100%;display:flex;align-items:end;justify-content:center}.chart-bar{background:#2563eb;border-radius:5px 5px 0 0;width:65%;min-height:2px}.chart-label{font-size:10px;color:#64748b}.chart-value{font-size:10px;color:#334155;white-space:nowrap}.table-wrap td:last-child{min-width:150px}.table-wrap td .action{margin:2px}.form-grid [hidden]{display:none!important}@media(max-width:650px){.panel{padding:16px}.cal-day{min-height:48px;padding:4px;font-size:12px}.cal-day span{font-size:9px}.chart{grid-template-columns:repeat(12,44px)}}
+
+/* GaragePro — interface Atelier, révision visuelle */
+:root{--ink:#17243a;--sub:#617089;--blue:#245adf;--blue-dark:#1b45b6;--line:#e4e9f1;--bg:#f4f6fa;--nav:#111d31;--nav-sub:#9aaac3;--shadow:0 6px 24px rgba(20,37,66,.055);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:inherit;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+button,input,select,textarea{font-family:inherit}
+button:focus-visible{outline:3px solid #77a6ff;outline-offset:3px}
+.sidebar{width:252px;padding:24px 18px;display:flex;flex-direction:column;background:linear-gradient(165deg,#17263e 0%,#111d31 65%);border-right:1px solid #22314a}
+.brand{display:flex;align-items:center;gap:12px;padding:1px 5px 25px;border-bottom:1px solid #ffffff15;margin-bottom:24px}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#5888ff,#245adf);box-shadow:0 6px 18px #0b51ff55;flex-shrink:0}
+.brand-mark svg{width:25px;height:25px;color:white}
+.sidebar .brand h2{margin:0;font-size:21px;letter-spacing:-.8px;line-height:1.2}
+.sidebar .brand p{margin:3px 0 0;color:#a6b6d1;font-size:11px;letter-spacing:.15px}
+.nav-caption{font-size:10px;font-weight:700;letter-spacing:1.4px;color:#90a2be;margin:0 12px 9px}
+.sidebar button{display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:9px;font-size:13px;font-weight:550;margin:3px 0;color:#b9c7dc;min-height:45px}
+.sidebar button svg{width:19px;height:19px;flex-shrink:0;opacity:.95}
+.sidebar button:hover{background:#ffffff0d;color:white}
+.sidebar button.active{background:#245adf;color:white;box-shadow:0 4px 12px #071b4e45}
+.sidebar-footer{margin-top:auto;border-top:1px solid #ffffff15;padding:18px 9px 2px;color:#a6b6d1;font-size:11px}
+.sidebar-footer strong{display:block;color:#e2ebfb;font-size:12px;margin-bottom:3px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#56d7a3;margin-right:6px;vertical-align:1px}
+.main{margin-left:252px;max-width:1800px;padding:0 36px 36px}
+.topbar{min-height:71px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:30px;gap:12px}
+.crumb{color:var(--sub);font-size:13px}.crumb strong{color:var(--ink);font-weight:650}
+.demo-pill{display:inline-flex;align-items:center;gap:6px;color:#3f5271;background:#e8edf5;border:1px solid #e0e6f0;border-radius:99px;padding:5px 11px;font-size:11px;font-weight:650;white-space:nowrap}
+.page>h1{font-size:clamp(25px,2.4vw,34px);line-height:1.23;letter-spacing:-1.1px;font-weight:730;margin:0 0 7px}
+.page>p.muted{margin-top:0;font-size:14px;color:var(--sub)}
+.cards{gap:16px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card,.panel{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);padding:23px}
+.card{min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.card-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;background:#edf3ff;color:var(--blue);margin-bottom:13px}
+.card-icon svg{width:21px;height:21px}
+.card p{font-size:12px;color:var(--sub);font-weight:550;line-height:1.4}
+.card h2{font-size:clamp(22px,2vw,29px);font-weight:730;letter-spacing:-.9px;color:var(--ink);margin:7px 0 0;overflow-wrap:anywhere;line-height:1.25}
+#dashboard>.cards:first-of-type .card:first-child{background:linear-gradient(135deg,#245adf,#1c46b8);border-color:#245adf;color:white;box-shadow:0 8px 24px #245adf26}
+#dashboard>.cards:first-of-type .card:first-child h2,#dashboard>.cards:first-of-type .card:first-child p{color:white}
+#dashboard>.cards:first-of-type .card:first-child .card-icon{background:#ffffff22;color:#fff}
+.panel{margin-top:20px;padding:24px}
+.panel h2{font-size:17px;font-weight:700;letter-spacing:-.25px;margin-bottom:18px}
+.panel p.muted{font-size:12px;color:var(--sub)}
+.form-grid{gap:18px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{font-weight:650;font-size:12px;color:#3a4b64}
+input,select,textarea{border:1px solid #dce3ee;background:#fafbfd;border-radius:9px;padding:11px 12px;color:var(--ink);font-size:14px;min-width:0;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#7a879b}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5280ed;box-shadow:0 0 0 3px #245adf19;background:#fff}
+.action{background:var(--blue);font-size:13px;font-weight:650;padding:11px 16px;border-radius:9px;transition:background .15s,transform .15s;line-height:1.35}
+.action:hover:not(:disabled){background:var(--blue-dark)}
+.action:active:not(:disabled){transform:translateY(1px)}
+.action.secondary{background:#edf1f7;color:#344865}
+.action.secondary:hover:not(:disabled){background:#dde6f3}
+.action.danger{background:#fff0ef;color:#a62b32}
+.action.danger:hover:not(:disabled){background:#ffe0de}
+.action[hidden],input[hidden],label[hidden],.page[hidden]{display:none!important}
+.table-wrap{border:1px solid var(--line);border-radius:11px;margin-top:15px;overflow:auto}
+table{font-size:13px}thead{background:#f6f8fc}th{font-size:11px;color:#586b85;font-weight:700;white-space:nowrap;letter-spacing:.2px}
+th,td{padding:14px 12px;border-bottom:1px solid #e9edf4}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8faff}
+td .action{padding:7px 9px;font-size:11px}
+.state{border-radius:20px;padding:5px 10px;font-size:11px}
+.repair-total{background:#eef4ff;border:1px solid #d9e5ff;color:#214dbb;padding:15px;border-radius:10px}
+.calendar{gap:7px}.cal-day{min-height:72px;background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px}
+.cal-day.selected{background:#e8efff;border-color:#5682ed}.cal-day.today{box-shadow:inset 0 0 0 1px #7b9af1}
+.chart{padding-top:12px;gap:10px;min-height:210px}
+.chart-barspace{height:160px;background:repeating-linear-gradient(to top,#e8edf5 0,#e8edf5 1px,transparent 1px,transparent 25%);border-bottom:1px solid #dbe3ef}
+.chart-bar{background:linear-gradient(180deg,#6896ff,#245adf);max-width:44px;width:62%;border-radius:6px 6px 0 0}
+.chart-label,.chart-value{font-size:11px;color:var(--sub)}
+.notice:empty{display:none}.notice{margin:12px 0 0}
+@media(min-width:1150px){#dashboard>.cards:first-of-type{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px) and (min-width:761px){.main{padding:0 24px 28px}.sidebar{width:225px;padding:20px 13px}.main{margin-left:225px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sidebar{position:static;width:100%;padding:14px 14px 8px;border-right:0;overflow:visible}.brand{padding:0 2px 12px;margin:0;border-bottom:0}.brand-mark{width:37px;height:37px}.sidebar .brand h2{font-size:19px}.nav-caption,.sidebar-footer{display:none}.sidebar nav{display:flex;gap:5px;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin}.sidebar button{width:auto;white-space:nowrap;flex-shrink:0;padding:9px 11px;font-size:12px;min-height:40px;margin:0}.sidebar button svg{width:16px;height:16px}.main{margin:0;padding:0 15px 26px}.topbar{min-height:53px;margin-bottom:22px}.page>h1{font-size:28px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.card{padding:15px;border-radius:13px}.card h2{font-size:21px}.card-icon{width:32px;height:32px;margin-bottom:9px}.card-icon svg{width:18px;height:18px}.panel{padding:17px;margin-top:15px;border-radius:13px}.panel h2{font-size:16px}.form-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.calendar{gap:3px}.cal-day{min-height:48px;padding:4px;font-size:11px}.cal-day span{font-size:9px}.chart{grid-template-columns:repeat(12,48px);gap:4px}.chart-barspace{height:125px}}
+@media(max-width:375px){.main{padding-left:10px;padding-right:10px}.form-grid{grid-template-columns:1fr}.card h2{font-size:19px}.demo-pill{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
-<aside class="sidebar"><h2>GaragePro</h2><p>Gestion d'atelier · V5</p><nav aria-label="Navigation">
-<button class="active" data-page="dashboard">Tableau de bord</button>
-<button data-page="clients">Clients</button>
-<button data-page="vehicules">Véhicules</button>
-<button data-page="reparations">Réparations</button>
-<button data-page="rdv">Rendez-vous</button>
-<button data-page="factures">Devis et factures</button>
-<button data-page="parametres">Paramètres</button>
-</nav></aside>
-<main class="main">
+<aside class="sidebar"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-4 3-3-3z"/></svg></div><div><h2>GaragePro</h2><p>Gestion d’atelier</p></div></div><div class="nav-caption">ESPACE ATELIER</div><nav aria-label="Navigation">
+<button class="active" data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Tableau de bord</span></button>
+<button data-page="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg><span>Clients</span></button>
+<button data-page="vehicules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 2-6h10l2 6M3 11h18v7H3zM6 18v2m12-2v2M7 14h1m8 0h1"/></svg><span>Véhicules</span></button>
+<button data-page="reparations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-4 3-3-3z"/></svg><span>Réparations</span></button>
+<button data-page="rdv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h2m4 0h2m-8 3h2"/></svg><span>Rendez-vous</span></button>
+<button data-page="factures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l5 5v13H6zM14 3v6h6M9 13h8m-8 4h6"/></svg><span>Devis et factures</span></button>
+<button data-page="parametres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m9 3-1 3-3 1-2 4 2 2v3l3 2 3-1 3 3 4-2v-3l3-2-1-4-3-1-1-3z"/></svg><span>Paramètres</span></button>
+</nav><div class="sidebar-footer"><strong><span class="dot"></span>Mode démonstration</strong>Données sur cet appareil</div></aside>
+<main class="main"><header class="topbar"><div class="crumb"><strong>Espace professionnel</strong> / Atelier</div><span class="demo-pill">Version de test</span></header>
 <section class="page" id="dashboard"><h1>Tableau de bord</h1><p class="muted">Bienvenue sur GaragePro</p><div class="cards">
-<div class="card"><p>Encaissements TTC</p><h2 id="cashCount">0,00 €</h2></div><div class="card"><p>Clients</p><h2 id="clientCount">0</h2></div><div class="card"><p>Véhicules</p><h2 id="vehicleCount">0</h2></div><div class="card"><p>Réparations en cours</p><h2 id="repairCount">0</h2></div></div><div class="panel"><h2>Activité de l'atelier</h2><p class="muted" id="activity">Aucune activité pour le moment.</p></div>
-<div class="cards" style="margin-top:16px"><div class="card"><p>Rendez-vous à venir</p><h2 id="upcomingCount">0</h2></div><div class="card"><p>Factures en attente</p><h2 id="dueCount">0,00 €</h2></div><div class="card"><p>Devis en attente</p><h2 id="quoteCount">0</h2></div></div>
+<div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.1m11.9 0h.1"/></svg></div><p>Encaissements TTC</p><h2 id="cashCount">0,00 €</h2></div><div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></div><p>Clients</p><h2 id="clientCount">0</h2></div><div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 2-6h10l2 6M3 11h18v7H3zM6 18v2m12-2v2M7 14h1m8 0h1"/></svg></div><p>Véhicules</p><h2 id="vehicleCount">0</h2></div><div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-4 3-3-3z"/></svg></div><p>Réparations en cours</p><h2 id="repairCount">0</h2></div></div><div class="panel"><h2>Activité de l'atelier</h2><p class="muted" id="activity">Aucune activité pour le moment.</p></div>
+<div class="cards" style="margin-top:16px"><div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h2m4 0h2m-8 3h2"/></svg></div><p>Rendez-vous à venir</p><h2 id="upcomingCount">0</h2></div><div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><p>Factures en attente</p><h2 id="dueCount">0,00 €</h2></div><div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l5 5v13H6zM14 3v6h6M9 13h8m-8 4h6"/></svg></div><p>Devis en attente</p><h2 id="quoteCount">0</h2></div></div>
 <div class="panel"><h2>Encaissements mensuels TTC</h2><div class="chart" id="cashChart"></div><p class="muted">12 derniers mois · selon la date de paiement.</p></div></section>
 <section class="page" id="clients" hidden><h1>Clients</h1><p class="muted">Gérez les coordonnées de vos clients.</p>
 <div class="panel"><h2 id="formTitle">Ajouter un client</h2><form id="clientForm"><div class="form-grid">
