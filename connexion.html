@@ -289,8 +289,8 @@ resetRepair();resetAppt();resetDoc();fillShop();render();
 }
 // À renseigner uniquement avec l'URL de projet et la clé PUBLIQUE sb_publishable_.
 // Ne jamais utiliser de clé secrète ou service_role dans ce fichier.
-const PROJECT_URL = "";
-const PUBLISHABLE_KEY = "";
+const PROJECT_URL = "https://ajttbkzhstsorueyeund.supabase.co";
+const PUBLISHABLE_KEY = "sb_publishable_TeubQPU8oFrdboBjj1b6mQ_bbMGHz34";
 const gate=document.getElementById('authGate'),workspace=document.getElementById('privateWorkspace'),authStatus=document.getElementById('authStatus'),sync=document.getElementById('syncState');
 const email=document.getElementById('authEmail'),password=document.getElementById('authPassword'),form=document.getElementById('authForm'),submit=document.getElementById('authSubmit'),signup=document.getElementById('authSignup'),forgot=document.getElementById('authForgot'),logout=document.getElementById('signOut');
 const fields=[email,password,submit,signup,forgot];
@@ -347,7 +347,7 @@ logout.onclick=async()=>{
 async function initAuth(){
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(PROJECT_URL)||!PUBLISHABLE_KEY.startsWith('sb_publishable_'))return;
  try{
- const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm');
  db=createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  }catch(e){authMessage("Service de connexion indisponible.");return;}
  db.auth.onAuthStateChange((event,session)=>{
