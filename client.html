@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GaragePro — Espace client</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#0f172a}.sidebar{position:fixed;inset:0 auto 0 0;width:230px;background:#0f172a;color:#fff;padding:24px 16px;overflow:auto}.sidebar h2{margin:0 8px 8px}.sidebar p{margin:0 8px 28px;color:#94a3b8;font-size:13px}.sidebar button{display:block;width:100%;padding:13px;margin:5px 0;border:0;border-radius:8px;background:transparent;color:#cbd5e1;text-align:left;font-size:15px;cursor:pointer}.sidebar button:hover,.sidebar button.active{background:#2563eb;color:white}.main{margin-left:230px;padding:32px;max-width:1500px}h1{margin:0 0 8px;font-size:30px}.muted{color:#64748b}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}.card,.panel{background:white;padding:24px;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 3px 12px #0f172a08}.card p{margin:0;color:#64748b;font-size:14px}.card h2{margin:18px 0 0;color:#2563eb;font-size:28px}.panel{margin-top:24px}.panel h2{margin:0 0 12px;font-size:18px}.page[hidden]{display:none}@media(max-width:650px){.sidebar{position:static;width:100%;padding:16px}.sidebar p{margin-bottom:12px}.sidebar nav{display:flex;overflow:auto;gap:5px}.sidebar button{width:auto;white-space:nowrap}.main{margin:0;padding:20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.card h2{font-size:23px}}
+
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}label{display:block;font-size:13px;font-weight:bold;color:#475569}input,select{display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#0f172a;font:inherit;margin-top:7px}input:focus,select:focus{outline:2px solid #93c5fd;border-color:#2563eb}.action{border:0;border-radius:8px;background:#2563eb;color:white;font:inherit;font-weight:bold;padding:11px 15px;cursor:pointer}.action:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e2e8f0;color:#334155}.danger{background:#fee2e2;color:#991b1b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:13px 10px;border-bottom:1px solid #e2e8f0;vertical-align:middle}th{font-size:12px;color:#64748b}td .action{font-size:12px;padding:8px}.search{max-width:340px;margin:12px 0}.notice{font-size:13px;min-height:1em;color:#475569}.notice.error{color:#b91c1c}.panel [hidden]{display:none}
+.repair-total{margin-top:18px;padding:14px;background:#eff6ff;border-radius:8px;color:#1d4ed8;font-weight:bold}.state{display:inline-block;border-radius:6px;padding:5px 8px;font-weight:bold;font-size:12px;white-space:nowrap}.state-todo{background:#f1f5f9;color:#475569}.state-progress{background:#fef3c7;color:#92400e}.state-done{background:#dcfce7;color:#166534}textarea{display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin-top:7px;resize:vertical}.repair-desc{max-width:260px;overflow-wrap:anywhere;white-space:pre-wrap}
+
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.calendar-head h2{margin:0;text-transform:capitalize}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-day{border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;min-height:66px;text-align:left;padding:7px;cursor:pointer;color:#0f172a;font:inherit}.cal-day:hover,.cal-day.selected{border-color:#2563eb;background:#eff6ff}.cal-day.today{font-weight:bold;color:#2563eb}.cal-day span{display:block;font-size:11px;color:#475569;margin-top:4px}.cal-week{text-align:center;font-size:12px;color:#64748b;padding:5px}.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;min-height:180px;align-items:end;overflow:auto}.chart-col{display:flex;align-items:center;flex-direction:column;min-width:32px;gap:5px}.chart-barspace{height:125px;width:100%;display:flex;align-items:end;justify-content:center}.chart-bar{background:#2563eb;border-radius:5px 5px 0 0;width:65%;min-height:2px}.chart-label{font-size:10px;color:#64748b}.chart-value{font-size:10px;color:#334155;white-space:nowrap}.table-wrap td:last-child{min-width:150px}.table-wrap td .action{margin:2px}.form-grid [hidden]{display:none!important}@media(max-width:650px){.panel{padding:16px}.cal-day{min-height:48px;padding:4px;font-size:12px}.cal-day span{font-size:9px}.chart{grid-template-columns:repeat(12,44px)}}
+
+/* GaragePro — interface Atelier, révision visuelle */
+:root{--ink:#17243a;--sub:#617089;--blue:#245adf;--blue-dark:#1b45b6;--line:#e4e9f1;--bg:#f4f6fa;--nav:#111d31;--nav-sub:#9aaac3;--shadow:0 6px 24px rgba(20,37,66,.055);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:inherit;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+button,input,select,textarea{font-family:inherit}
+button:focus-visible{outline:3px solid #77a6ff;outline-offset:3px}
+.sidebar{width:252px;padding:24px 18px;display:flex;flex-direction:column;background:linear-gradient(165deg,#17263e 0%,#111d31 65%);border-right:1px solid #22314a}
+.brand{display:flex;align-items:center;gap:12px;padding:1px 5px 25px;border-bottom:1px solid #ffffff15;margin-bottom:24px}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#5888ff,#245adf);box-shadow:0 6px 18px #0b51ff55;flex-shrink:0}
+.brand-mark svg{width:25px;height:25px;color:white}
+.sidebar .brand h2{margin:0;font-size:21px;letter-spacing:-.8px;line-height:1.2}
+.sidebar .brand p{margin:3px 0 0;color:#a6b6d1;font-size:11px;letter-spacing:.15px}
+.nav-caption{font-size:10px;font-weight:700;letter-spacing:1.4px;color:#90a2be;margin:0 12px 9px}
+.sidebar button{display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:9px;font-size:13px;font-weight:550;margin:3px 0;color:#b9c7dc;min-height:45px}
+.sidebar button svg{width:19px;height:19px;flex-shrink:0;opacity:.95}
+.sidebar button:hover{background:#ffffff0d;color:white}
+.sidebar button.active{background:#245adf;color:white;box-shadow:0 4px 12px #071b4e45}
+.sidebar-footer{margin-top:auto;border-top:1px solid #ffffff15;padding:18px 9px 2px;color:#a6b6d1;font-size:11px}
+.sidebar-footer strong{display:block;color:#e2ebfb;font-size:12px;margin-bottom:3px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#56d7a3;margin-right:6px;vertical-align:1px}
+.main{margin-left:252px;max-width:1800px;padding:0 36px 36px}
+.topbar{min-height:71px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:30px;gap:12px}
+.crumb{color:var(--sub);font-size:13px}.crumb strong{color:var(--ink);font-weight:650}
+.demo-pill{display:inline-flex;align-items:center;gap:6px;color:#3f5271;background:#e8edf5;border:1px solid #e0e6f0;border-radius:99px;padding:5px 11px;font-size:11px;font-weight:650;white-space:nowrap}
+.page>h1{font-size:clamp(25px,2.4vw,34px);line-height:1.23;letter-spacing:-1.1px;font-weight:730;margin:0 0 7px}
+.page>p.muted{margin-top:0;font-size:14px;color:var(--sub)}
+.cards{gap:16px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card,.panel{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);padding:23px}
+.card{min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.card-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;background:#edf3ff;color:var(--blue);margin-bottom:13px}
+.card-icon svg{width:21px;height:21px}
+.card p{font-size:12px;color:var(--sub);font-weight:550;line-height:1.4}
+.card h2{font-size:clamp(22px,2vw,29px);font-weight:730;letter-spacing:-.9px;color:var(--ink);margin:7px 0 0;overflow-wrap:anywhere;line-height:1.25}
+#dashboard>.cards:first-of-type .card:first-child{background:linear-gradient(135deg,#245adf,#1c46b8);border-color:#245adf;color:white;box-shadow:0 8px 24px #245adf26}
+#dashboard>.cards:first-of-type .card:first-child h2,#dashboard>.cards:first-of-type .card:first-child p{color:white}
+#dashboard>.cards:first-of-type .card:first-child .card-icon{background:#ffffff22;color:#fff}
+.panel{margin-top:20px;padding:24px}
+.panel h2{font-size:17px;font-weight:700;letter-spacing:-.25px;margin-bottom:18px}
+.panel p.muted{font-size:12px;color:var(--sub)}
+.form-grid{gap:18px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{font-weight:650;font-size:12px;color:#3a4b64}
+input,select,textarea{border:1px solid #dce3ee;background:#fafbfd;border-radius:9px;padding:11px 12px;color:var(--ink);font-size:14px;min-width:0;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#7a879b}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5280ed;box-shadow:0 0 0 3px #245adf19;background:#fff}
+.action{background:var(--blue);font-size:13px;font-weight:650;padding:11px 16px;border-radius:9px;transition:background .15s,transform .15s;line-height:1.35}
+.action:hover:not(:disabled){background:var(--blue-dark)}
+.action:active:not(:disabled){transform:translateY(1px)}
+.action.secondary{background:#edf1f7;color:#344865}
+.action.secondary:hover:not(:disabled){background:#dde6f3}
+.action.danger{background:#fff0ef;color:#a62b32}
+.action.danger:hover:not(:disabled){background:#ffe0de}
+.action[hidden],input[hidden],label[hidden],.page[hidden]{display:none!important}
+.table-wrap{border:1px solid var(--line);border-radius:11px;margin-top:15px;overflow:auto}
+table{font-size:13px}thead{background:#f6f8fc}th{font-size:11px;color:#586b85;font-weight:700;white-space:nowrap;letter-spacing:.2px}
+th,td{padding:14px 12px;border-bottom:1px solid #e9edf4}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8faff}
+td .action{padding:7px 9px;font-size:11px}
+.state{border-radius:20px;padding:5px 10px;font-size:11px}
+.repair-total{background:#eef4ff;border:1px solid #d9e5ff;color:#214dbb;padding:15px;border-radius:10px}
+.calendar{gap:7px}.cal-day{min-height:72px;background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px}
+.cal-day.selected{background:#e8efff;border-color:#5682ed}.cal-day.today{box-shadow:inset 0 0 0 1px #7b9af1}
+.chart{padding-top:12px;gap:10px;min-height:210px}
+.chart-barspace{height:160px;background:repeating-linear-gradient(to top,#e8edf5 0,#e8edf5 1px,transparent 1px,transparent 25%);border-bottom:1px solid #dbe3ef}
+.chart-bar{background:linear-gradient(180deg,#6896ff,#245adf);max-width:44px;width:62%;border-radius:6px 6px 0 0}
+.chart-label,.chart-value{font-size:11px;color:var(--sub)}
+.notice:empty{display:none}.notice{margin:12px 0 0}
+@media(min-width:1150px){#dashboard>.cards:first-of-type{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px) and (min-width:761px){.main{padding:0 24px 28px}.sidebar{width:225px;padding:20px 13px}.main{margin-left:225px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sidebar{position:static;width:100%;padding:14px 14px 8px;border-right:0;overflow:visible}.brand{padding:0 2px 12px;margin:0;border-bottom:0}.brand-mark{width:37px;height:37px}.sidebar .brand h2{font-size:19px}.nav-caption,.sidebar-footer{display:none}.sidebar nav{display:flex;gap:5px;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin}.sidebar button{width:auto;white-space:nowrap;flex-shrink:0;padding:9px 11px;font-size:12px;min-height:40px;margin:0}.sidebar button svg{width:16px;height:16px}.main{margin:0;padding:0 15px 26px}.topbar{min-height:53px;margin-bottom:22px}.page>h1{font-size:28px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.card{padding:15px;border-radius:13px}.card h2{font-size:21px}.card-icon{width:32px;height:32px;margin-bottom:9px}.card-icon svg{width:18px;height:18px}.panel{padding:17px;margin-top:15px;border-radius:13px}.panel h2{font-size:16px}.form-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.calendar{gap:3px}.cal-day{min-height:48px;padding:4px;font-size:11px}.cal-day span{font-size:9px}.chart{grid-template-columns:repeat(12,48px);gap:4px}.chart-barspace{height:125px}}
+@media(max-width:375px){.main{padding-left:10px;padding-right:10px}.form-grid{grid-template-columns:1fr}.card h2{font-size:19px}.demo-pill{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+.auth-gate{min-height:100vh;display:grid;grid-template-columns: minmax(300px,1fr) minmax(360px,1fr);background:#f4f6fa}
+.auth-aside{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(35px,6vw,95px);background:linear-gradient(145deg,#17263e,#111d31 65%,#1d4594);color:#fff;min-height:100vh}
+.auth-aside h1{font-size:clamp(32px,4.2vw,58px);letter-spacing:-2px;line-height:1.13;margin:20px 0}
+.auth-aside p{max-width:430px;color:#c5d5ef;font-size:16px}
+.auth-aside small{color:#a6b6d1;font-size:12px}
+.auth-brand{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:750;letter-spacing:-.7px}
+.auth-logo{background:#245adf;border-radius:12px;padding:8px 11px;font-size:19px;color:#fff}
+.auth-kicker{font-size:11px;font-weight:750;letter-spacing:1.7px;color:#6b95ff}
+.auth-content{display:grid;place-items:center;padding:24px}
+.auth-card{width:min(440px,100%);padding:36px;border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 45px #18283d12}
+.auth-card h1{margin-top:12px;letter-spacing:-1px;font-size:32px}
+.auth-card label{margin-top:20px}
+.auth-submit{width:100%;margin-top:16px;padding:14px}
+.auth-text-button{display:block;border:0;background:transparent;color:var(--blue);font-size:13px;cursor:pointer;margin:14px auto}
+.auth-text-button:disabled{opacity:.55;cursor:not-allowed}
+#authStatus{font-size:13px;background:#eef3fb;border-radius:9px;padding:12px;color:#334865}
+.auth-link{display:block;text-align:center;color:#245adf;font-size:12px;margin-top:18px}
+#privateWorkspace[hidden],#authGate[hidden]{display:none!important}
+.sync-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#syncState{font-size:11px;color:#415575;max-width:280px}
+@media(max-width:760px){.auth-gate{grid-template-columns:1fr}.auth-aside{min-height:auto;padding:23px}.auth-aside h1{font-size:30px;letter-spacing:-.9px;margin:17px 0}.auth-aside p,.auth-aside small{display:none}.auth-content{padding:18px}.auth-card{padding:24px}.sync-controls{gap:4px}}
+
+.v6-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.v6-head h2{margin-bottom:3px}.v6-head p{margin:0 0 15px}.v6-tag{background:#edf3ff;color:#245adf;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700}.v6-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.v6-kpi{display:grid;gap:7px;text-align:left;background:#f8fafd;border:1px solid var(--line);border-radius:11px;padding:14px;cursor:pointer;color:var(--ink)}.v6-kpi:hover{border-color:var(--blue)}.v6-kpi span{font-size:12px;color:var(--sub)}.v6-kpi strong{font-size:26px;line-height:1.2}.v6-kpi small{font-size:11px;color:var(--sub)}.v6-alert strong{color:#92400e}.v6-alertlist{margin-top:15px;display:grid;gap:7px}.v6-alertlist div{padding:9px 12px;border-radius:8px;background:#fffbeb;color:#92400e;overflow-wrap:anywhere}.v6-alertlist:empty{display:none}.v6-badge-low{background:#fef3c7;color:#92400e}.v6-text{max-width:250px;white-space:pre-wrap;overflow-wrap:anywhere}
+.v7-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-top:16px}.v7-photo{border:1px solid #e4e9f1;border-radius:12px;padding:12px;overflow-wrap:anywhere}.v7-photo img{width:100%;height:155px;object-fit:contain;background:#f1f5f9;border-radius:8px}.v7-sign-img{width:140px;max-height:65px;object-fit:contain}.v7-client{max-width:850px;margin:35px auto;padding:20px}.v7-client[hidden]{display:none!important}.v7-client code{overflow-wrap:anywhere;user-select:all}.v7-client .panel{margin-top:15px}
+</style>
+</head>
+<body><section id="authGate" class="auth-gate"><div class="auth-aside"><div class="auth-brand"><span class="auth-logo">GP</span> GaragePro</div><div><span class="auth-kicker">SUIVEZ VOTRE VÉHICULE</span><h1>Votre réparation.<br>En toute simplicité.</h1><p>Consultez les interventions partagées par votre garage et suivez leur avancement.</p></div><small>GaragePro · Espace client · Version de test</small></div><div class="auth-content"><div class="auth-card"><span class="auth-kicker">ESPACE PRIVÉ</span><h1 id="authTitle">Espace client</h1><p class="muted">Connectez-vous à votre compte client pour suivre votre véhicule.</p><form id="authForm"><label>Adresse e-mail<input id="authEmail" type="email" autocomplete="username" required placeholder="vous@exemple.fr" disabled></label><label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe" disabled></label><button class="action auth-submit" id="authSubmit" type="submit" disabled>Se connecter</button></form><button class="action secondary auth-submit" id="authSignup" disabled>Créer un compte</button><button class="auth-text-button" id="authForgot" disabled>Mot de passe oublié ?</button><p id="authStatus" role="status">Chargement de la connexion sécurisée…</p><a class="auth-link" href="connexion.html">Vous êtes un professionnel ?</a></div></div></section><script>
+const PROJECT_URL = "https://ajttbkzhstsorueyeund.supabase.co";
+const PUBLISHABLE_KEY = "sb_publishable_TeubQPU8oFrdboBjj1b6mQ_bbMGHz34";
+const gate=document.getElementById('authGate'),authStatus=document.getElementById('authStatus');
+const email=document.getElementById('authEmail'),password=document.getElementById('authPassword'),form=document.getElementById('authForm'),submit=document.getElementById('authSubmit'),signup=document.getElementById('authSignup'),forgot=document.getElementById('authForgot');
+const fields=[email,password,submit,signup,forgot];
+let currentUser=null,db=null,booted=false,recovery=false;
+function authMessage(message){authStatus.textContent=message;}
+function busy(v){fields.forEach(el=>el.disabled=v);}
+async function loadClientWorkspace(user){
+ if(booted)return;currentUser=user.id;booted=true;gate.hidden=true;password.value='';
+ const el=document.createElement('main');el.className='v7-client';const h=document.createElement('h1');h.textContent='GaragePro — Espace client';el.append(h);
+ const p=document.createElement('div');p.className='panel';const txt=document.createElement('p');txt.textContent='Votre identifiant de partage à transmettre uniquement à votre garage :';const code=document.createElement('code');code.textContent=user.id;p.append(txt,code);
+ const actions=document.createElement('div');actions.className='actions';const refresh=document.createElement('button');refresh.className='action';refresh.textContent='Actualiser';const out=document.createElement('button');out.className='action secondary';out.textContent='Se déconnecter';out.onclick=async()=>{const {error}=await db.auth.signOut({scope:'local'});if(error){alert('Déconnexion impossible.');return;}location.reload();};actions.append(refresh,out);p.append(actions);el.append(p);const list=document.createElement('div');el.append(list);document.body.append(el);
+ async function read(){list.replaceChildren();const {data,error}=await db.from('garagepro_client_updates').select('garage_name,vehicle_label,intervention,status,updated_at').eq('recipient_id',user.id).order('updated_at',{ascending:false});if(error||!data?.length){const msg=document.createElement('p');msg.textContent=error?'Chargement impossible.':'Aucun suivi partagé par votre garage.';list.append(msg);return;}data.forEach(r=>{const b=document.createElement('div');b.className='panel';const title=document.createElement('h2');title.textContent=r.garage_name+' · '+r.status;b.append(title);[r.vehicle_label,r.intervention,'Actualisé le '+new Date(r.updated_at).toLocaleString('fr-FR')].forEach(v=>{const x=document.createElement('p');x.textContent=v;b.append(x);});list.append(b);});}
+ refresh.onclick=read;await read();
+}
+async function loadSupabase(){
+ const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2','https://unpkg.com/@supabase/supabase-js@2.119.2'];
+ for(const url of sources){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.src=url;script.async=true;script.crossOrigin='anonymous';
+    let timer=setTimeout(()=>{script.remove();reject(new Error('timeout'));},8000);
+    script.onload=()=>{clearTimeout(timer);resolve();};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('load'));};document.head.appendChild(script);
+   });
+   if(typeof window.supabase?.createClient==='function')return window.supabase.createClient;
+  }catch(e){}
+ }
+ throw Error('SDK unavailable');
+}
+async function initAuth(){
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(PROJECT_URL)||!PUBLISHABLE_KEY.startsWith('sb_publishable_')){authMessage("Configuration de connexion incomplète.");return;}
+ authMessage("Chargement de la connexion…");
+ try{
+ const createClient=await loadSupabase();
+ db=createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ }catch(e){authMessage("Service de connexion indisponible. Vérifiez votre connexion Internet et rechargez cette page.");return;}
+ db.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'&&!booted){recovery=true;email.required=false;email.closest('label').hidden=true;document.getElementById('authTitle').textContent="Nouveau mot de passe";submit.textContent="Enregistrer le mot de passe";password.autocomplete="new-password";authMessage("Choisissez au moins 12 caractères.");}
+ if(booted&&(!session||session.user.id!==currentUser)){document.querySelector('.v7-client')?.remove();location.replace(location.pathname);}
+ });
+ busy(false);authMessage("Connectez-vous ou créez votre compte.");
+ const redirect=new URL('connexion.html?mode=client',location.href).href;
+ form.onsubmit=async e=>{
+ e.preventDefault();busy(true);
+ try{
+ if(recovery){if(password.value.length<12){authMessage("Choisissez au moins 12 caractères.");return;}const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;recovery=false;location.replace(location.pathname);return;}
+ const {error}=await db.auth.signInWithPassword({email:email.value.trim(),password:password.value});if(error){authMessage("Connexion impossible : vérifiez votre adresse, votre mot de passe et la confirmation de votre compte.");return;}
+ const {data,error:err}=await db.auth.getUser();if(err||!data.user)throw Error();await loadClientWorkspace(data.user);
+ }catch(e){authMessage("Connexion impossible. Réessayez.");}
+ finally{if(!booted)busy(false);}
+ };
+ signup.onclick=async()=>{
+ if(recovery)return;
+ if(!email.reportValidity()||password.value.length<12){authMessage("Saisissez une adresse valide et un mot de passe d’au moins 12 caractères.");return;}
+ busy(true);try{
+ const {data,error}=await db.auth.signUp({email:email.value.trim(),password:password.value,options:{emailRedirectTo:redirect}});
+ password.value='';if(error){authMessage("Inscription impossible. Réessayez ou utilisez un compte existant.");return;}
+ if(data.session){const verified=await db.auth.getUser();if(verified.data.user&&!verified.error)await loadClientWorkspace(verified.data.user);}else authMessage("Si l’inscription est autorisée, un e-mail de confirmation vous sera envoyé.");
+ }catch(e){authMessage("Inscription indisponible.");}finally{if(!booted)busy(false);}
+ };
+ forgot.onclick=async()=>{if(recovery||!email.reportValidity())return;busy(true);try{const {error}=await db.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:redirect});authMessage(error?"Envoi indisponible. Réessayez.":"Si ce compte existe, un lien de réinitialisation vous sera envoyé.");}catch(e){authMessage("Envoi indisponible.");}finally{busy(false);}};
+ try{const result=await db.auth.getUser();if(result.data.user&&!result.error&&!recovery)await loadClientWorkspace(result.data.user);}catch(e){authMessage("Connectez-vous pour continuer.");}
+}
+
+initAuth().catch(()=>{authMessage('Connexion indisponible. Rechargez la page.');busy(true);});
+</script></body></html>
